@@ -1,0 +1,19 @@
+﻿services:
+  - type: web
+    name: umbb-campus
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: umbb-campus-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false
+
+databases:
+  - name: umbb-campus-db
+    plan: free
